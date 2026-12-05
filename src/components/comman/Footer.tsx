@@ -1,8 +1,10 @@
 import { Telescope, GitBranch, ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
+
   const date = new Date();
   const currentyear = date.getFullYear();
+  
   return (
     <footer className="footer" id="about">
       <div className="footer-container">
@@ -44,7 +46,7 @@ const Footer = () => {
       <div className="footer-bottom">
         <p> © {currentyear} </p>
 
-        <span>MADE WITH CURIOSITY ✦</span>
+        <span>Orbit Explorer. All rights reserved.</span>
       </div>
     </footer>
   );
