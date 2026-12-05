@@ -29,7 +29,7 @@ const Navbar = () => {
                 <a href={item.href}>{item.label}</a>
               </li>
             ))}
-            ;
+            
           </ul>
         </nav>
         <a href="#discover" className="navbar-cita">
