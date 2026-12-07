@@ -1,10 +1,12 @@
+
 import { useState } from "react";
-import { Telescope, X, Menu } from "lucide-react";
+import { Telescope, X, Menu, ArrowUpRight } from "lucide-react";
 
 interface Navlink {
   label: string;
   href: string;
 }
+
 const navitems: Navlink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -13,42 +15,52 @@ const navitems: Navlink[] = [
 
 const Navbar = () => {
   const [isOpenMenu, setIsOpenMenu] = useState<boolean>(false);
+
   return (
     <header className="navbar">
       <div className="navbar-container">
+
+        {/* Brand Logo */}
         <a href="#home" className="navbar-brand">
-          <Telescope size={25} />
+          <Telescope size={27} strokeWidth={2.2} />
+
           <span>
             ORBIT<span className="brand-highlight">EXPLORER</span>
           </span>
         </a>
+
+        {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Main navigation">
           <ul>
-            {navitems.map((item, index) => (
-              <li key={index}>
+            {navitems.map((item) => (
+              <li key={item.label}>
                 <a href={item.href}>{item.label}</a>
               </li>
             ))}
-            
           </ul>
         </nav>
-        <a href="#discover" className="navbar-cita">
-          Start Exploring
+
+        {/* Desktop CTA */}
+        <a href="#discover" className="navbar-cta">
+          <span>Start Exploring</span>
+          <ArrowUpRight size={17} />
         </a>
-        {/* Mobile menu button */}
+
+        {/* Mobile Menu Button */}
         <button
           className="mobile-menu-button"
           type="button"
-          onClick={() => setIsOpenMenu((isOpenMenu) => !isOpenMenu)}
-          aria-label={isOpenMenu ? "Close Menu" : "Open Menu"}
+          onClick={() => setIsOpenMenu((previous) => !previous)}
+          aria-label={isOpenMenu ? "Close menu" : "Open menu"}
           aria-controls="mobile-navigation"
           aria-expanded={isOpenMenu}
         >
-          {isOpenMenu ? <X size={24} /> : <Menu size={24} />}
+          {isOpenMenu ? <X size={23} /> : <Menu size={23} />}
         </button>
+
       </div>
 
-      {/* Mobile navigation */}
+      {/* Mobile Navigation */}
       {isOpenMenu && (
         <nav
           id="mobile-navigation"
@@ -56,17 +68,25 @@ const Navbar = () => {
           aria-label="Mobile navigation"
         >
           <ul>
-            {navitems.map((item, index) => (
-              <li key={index}>
-                <a href={item.href} onClick={() => setIsOpenMenu(false)}>
+            {navitems.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  onClick={() => setIsOpenMenu(false)}
+                >
                   {item.label}
                 </a>
               </li>
             ))}
-            ;
           </ul>
-          <a href="#discover" onClick={() => setIsOpenMenu(false)}>
+
+          <a
+            href="#discover"
+            className="mobile-nav-cta"
+            onClick={() => setIsOpenMenu(false)}
+          >
             Start Exploring
+            <ArrowUpRight size={17} />
           </a>
         </nav>
       )}

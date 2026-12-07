@@ -44,9 +44,9 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <p> © {currentyear} </p>
+        <p> © {currentyear}  <span>Orbit Explorer. All rights reserved.</span></p>
 
-        <span>Orbit Explorer. All rights reserved.</span>
+       
       </div>
     </footer>
   );
