@@ -1,70 +1,62 @@
-import type { Article } from "../types/article.types";
-import type { ArticleApiResponse } from "../types/api.types";
+import type { ArticleApiResponse } from './../types/api.types';
 
 
 const API_BASE_URL = "https://api.spaceflightnewsapi.net/v4";
 
-const ARTICLES_ENDPOINT = `${API_BASE_URL}/articles/?limit=9&ordering=-published_at`;
+export const ARTICLES_PER_PAGE = 9;
 
-// Checking for an article is non-null object or not.
-const isRecord = (value: unknown): value is Record<string, unknown> => {
-return typeof value === "object" && value !== null;
+export interface ArticleQueryParams {
+  search?: string;
+  newsSite?: string;
+  ordering?: "published_at" | "-published_at";
+  offset?: number;
+  limit?: number;
 }
 
-// Article validation returned by API
+export const getArticles = async (params: ArticleQueryParams = {},
+  signal?: AbortSignal): Promise<ArticleApiResponse> => {
 
-const isArticle = (value: unknown): value is Article => {
-if(!isRecord(value)) {
-    return false;
-}
+  // Query URL params
+  const queryParams = new URLSearchParams();
 
-return (
-        typeof value.id === "number" &&
-    typeof value.title === "string" &&
-    typeof value.url === "string" &&
-    typeof value.image_url === "string" &&
-    typeof value.news_site === "string" &&
-    typeof value.summary === "string" &&
-    typeof value.published_at === "string" &&
-    typeof value.updated_at === "string" &&
-    typeof value.featured === "boolean"
-);
+  queryParams.set("limit", String(params.limit ?? ARTICLES_PER_PAGE));
+  queryParams.set("offset", String(params.offset ?? 0));
+  queryParams.set("ordering", params.ordering ?? "-published_at");
 
-}
+  // Add search
+  if (params.search?.trim()) {
+    queryParams.set("search", params.search.trim());
+  }
 
-// API responses pagination validation
+  // Add publisher filter
+  if (params.newsSite) {
+    queryParams.set("news_site", params.newsSite);
+  }
 
-const isArticleAPIResponse = (value: unknown) : value is ArticleApiResponse => {
-if(!isRecord(value)) {
-    return false;
-}
+  const requestURL = `${API_BASE_URL}/articles/?${queryParams.toString()}`;
 
-return (
-typeof value.count==="number" &&
-Array.isArray(value.results) &&
-(value.next === null || typeof value.next === "string") &&
-(value.previous === null || typeof value.previous === "string") &&
-(value.results.every(isArticle))
-);
-}
+  // Send HTTP request
+  const response = await fetch(requestURL, { signal, });
 
-// Fetch API response
-export const getArticles = async(signal? : AbortSignal): Promise<ArticleApiResponse> => {
-const response = await fetch(ARTICLES_ENDPOINT, {signal,});
+  //Reuest check for success and failure
+  if (!response.ok) {
+    throw new Error(`Unable to fetch details. Server issue: ${response.status}`);
+  }
 
-//Check whether HTTP response is ok or not
-if(!response.ok) {
-    throw new Error(`Unable to fetch the API response: ${response.status}`);
-}
+  //To store response in JSON format using a data variable
+  const data: unknown = await response.json();
 
-//Place response in JSON format 
-const data:unknown = await response.json();
+  //Response Validation
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    !("count" in data) ||
+    !("results" in data) ||
+    !Array.isArray(data.results) ||
+    typeof data.count !== "number"
+  ) {
+    throw new Error("The API returned an unwanted response.")
+  }
+  return data as ArticleApiResponse;
 
-
-//API response validation before use
-if(!isArticleAPIResponse(data)) {
-    throw new Error("API data response is in an unwanted format!");
-}
-
-return data;
 }
