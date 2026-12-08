@@ -6,7 +6,7 @@ interface ArticleProps {
 }
 
 const ArticleCard = ({ article }: ArticleProps) => {
-    
+
   const formattedDate = new Date(article.published_at);
 
   const dateLabel = Number.isNaN(formattedDate.getTime())
@@ -52,6 +52,7 @@ const ArticleCard = ({ article }: ArticleProps) => {
         </span>
       </div>
 
+      <div className="article-main">
       <h3 className="article-title">
         <a href={article.url} target="_blank" rel="noopener noreferrer">
           {article.title}
@@ -71,6 +72,9 @@ const ArticleCard = ({ article }: ArticleProps) => {
         Read Full Story
         <ExternalLink size={15} />
       </a>
+      </div>
+
+
     </article>
   );
 };

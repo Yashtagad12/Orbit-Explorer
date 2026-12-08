@@ -18,7 +18,7 @@ const Home = () => {
       <main>
 
         <Hero />
-        
+
         <DiscoverySection />
 
         {/* Latest Space News */}
@@ -49,7 +49,7 @@ const Home = () => {
             {/* API result count */}
             {!loading && !error && articles.length > 0 && (
               <p className="articles-count">
-                Showing {articles.length} articles out of {totalCount}
+                Showing {articles.length} articles out of {totalCount} {""}
                 available articles
               </p>
             )}
