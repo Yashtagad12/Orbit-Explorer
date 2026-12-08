@@ -27,7 +27,7 @@ const useArticles = (): useArticlesReturn => {
                 setLoading(true);
                 setError(null);
 
-                const response = await getArticles(controller.signal);
+                const response = await getArticles({}, controller.signal);
 
                 setArticles(response.results);
                 setTotalCount(response.count);
