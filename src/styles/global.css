@@ -1172,6 +1172,315 @@ margin: 15px;
   text-align: center;
 }
 
+
+/* =====================================================
+   ARTICLE SEARCH, FILTERS & PAGINATION
+===================================================== */
+
+/* Search and filter container */
+
+.article-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-bottom: 32px;
+  padding: 20px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+
+  background: rgba(17, 22, 41, 0.75);
+}
+
+/* Search input */
+
+.article-search {
+  flex: 1 1 260px;
+  min-width: 0;
+
+  height: 47px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+
+  background: var(--color-background);
+
+  color: var(--color-primary);
+
+  transition: var(--transition);
+}
+
+.article-search:focus-within {
+  border-color: var(--color-primary);
+
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+}
+
+.article-search input {
+  flex: 1;
+  min-width: 0;
+
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--color-text);
+
+  font-size: 13px;
+}
+
+.article-search input::placeholder {
+  color: var(--color-muted);
+}
+
+.article-search input:focus-visible {
+  outline: none;
+}
+
+.search-clear-button {
+  width: 28px;
+  height: 28px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: var(--color-muted);
+
+  transition: var(--transition);
+}
+
+.search-clear-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* Publisher and sorting controls */
+
+.article-filter {
+  height: 47px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+
+  background: var(--color-background);
+
+  color: var(--color-primary);
+
+  transition: var(--transition);
+}
+
+.article-filter:focus-within {
+  border-color: var(--color-primary);
+}
+
+.article-filter select {
+  min-width: 115px;
+  max-width: 180px;
+
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--color-text);
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.article-filter select option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Clear filters */
+
+.article-clear-button {
+  height: 43px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 12px;
+
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 8px;
+
+  background: rgba(248, 113, 113, 0.07);
+
+  color: #fca5a5;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: var(--transition);
+}
+
+.article-clear-button:hover {
+  background: rgba(248, 113, 113, 0.15);
+}
+
+/* Pagination container */
+
+.article-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  margin-top: 35px;
+}
+
+/* Pagination buttons */
+
+.pagination-button {
+  min-width: 110px;
+  height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 18px;
+
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 8px;
+
+  background: rgba(139, 92, 246, 0.1);
+
+  color: #ddd6fe;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: var(--transition);
+}
+
+.pagination-button:not(:disabled):hover {
+  background: var(--color-secondary);
+  color: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+.pagination-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Current page indicator */
+
+.pagination-current {
+  min-width: 75px;
+
+  color: var(--color-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* Responsive controls */
+
+@media (max-width: 768px) {
+
+  .article-controls {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .article-search {
+    flex-basis: 100%;
+  }
+
+  .article-filter {
+    flex: 1;
+  }
+
+  .article-filter select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .article-clear-button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .article-controls {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .article-search {
+    height: 44px;
+  }
+
+  .article-filter {
+    flex: 1 1 100%;
+    height: 44px;
+  }
+
+  .article-filter select {
+    max-width: none;
+  }
+
+  .article-clear-button {
+    width: 100%;
+    height: 42px;
+  }
+
+  .article-pagination {
+    gap: 12px;
+  }
+
+  .pagination-button {
+    min-width: 90px;
+    height: 40px;
+    padding: 0 12px;
+  }
+
+  .pagination-current {
+    min-width: 55px;
+  }
+}
+
+
 /* =========================================
    ARTICLE RESPONSIVENESS
 ========================================= */
