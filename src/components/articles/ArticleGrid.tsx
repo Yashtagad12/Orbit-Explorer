@@ -1,5 +1,5 @@
 
-import { Newspaper, RefreshCw } from "lucide-react";
+import { AlertCircle, RefreshCw, Newspaper } from "lucide-react";
 
 import type { Article } from "../../types/article.types";
 import ArticleCard from "./ArticleCard";
@@ -35,7 +35,7 @@ const ArticleGrid = ({
   if (error) {
     return (
       <div className="article-status">
-        <Newspaper size={38} />
+        <AlertCircle size={36} />
 
         <h3>Unable to load space news</h3>
 
@@ -61,7 +61,9 @@ const ArticleGrid = ({
 
         <h3>No articles found</h3>
 
-        <p>There are currently no articles available to display.</p>
+        <p>We couldn't find any articles matching your
+          search. Try changing your search term or filters.
+</p>
       </div>
     );
   }
