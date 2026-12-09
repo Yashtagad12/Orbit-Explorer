@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useState } from "react"
 import type { Article } from "../types/article.types";
-import { getArticles, type ArticleQueryParams,   ARTICLES_PER_PAGE, } from "../services/articleService";
+import { getArticles, type ArticleQueryParams, ARTICLES_PER_PAGE, } from "../services/articleService";
 
 
 export type ArticleSortOrder = | "latest" | "oldest";
 
 //Hook filter options
-export interface ArticleFilters{
-search: string;
-newsSite: string;
-sortOrder: ArticleSortOrder;
+export interface ArticleFilters {
+    search: string;
+    newsSite: string;
+    sortOrder: ArticleSortOrder;
 }
 
 interface useArticlesResult {
@@ -17,11 +17,11 @@ interface useArticlesResult {
     loading: boolean;
     error: string | null;
     totalCount: number;
-     currentPage: number;
-  hasNextPage: boolean;
-  hasPreviousPage: boolean;
-  goToNextPage: () => void;
-  goToPreviousPage: () => void;
+    currentPage: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+    goToNextPage: () => void;
+    goToPreviousPage: () => void;
     retry: () => void;
 }
 
@@ -49,32 +49,32 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
                 setError(null);
 
                 const response = await getArticles({
-                      search: filters.search,
-            newsSite: filters.newsSite,
-            ordering,
-            offset,
-             limit: ARTICLES_PER_PAGE,
+                    search: filters.search,
+                    newsSite: filters.newsSite,
+                    ordering,
+                    offset,
+                    limit: ARTICLES_PER_PAGE,
                 }, controller.signal);
 
                 setArticles(response.results);
                 setTotalCount(response.count);
-                        setNextUrl(response.next);
-        setPreviousUrl(response.previous);
+                setNextUrl(response.next);
+                setPreviousUrl(response.previous);
             }
 
             catch (caughtError: unknown) {
-                if (          caughtError instanceof Error &&
-          caughtError.name === "AbortError") {
+                if (caughtError instanceof Error &&
+                    caughtError.name === "AbortError") {
                     return;
                 }
 
-                  setError(caughtError instanceof Error ? caughtError.message : "Something went wrong inside articles.");
+                setError(caughtError instanceof Error ? caughtError.message : "Something went wrong inside articles.");
 
-                          setArticles([]);
-        setTotalCount(0);
+                setArticles([]);
+                setTotalCount(0);
 
-        setNextUrl(null);
-        setPreviousUrl(null);
+                setNextUrl(null);
+                setPreviousUrl(null);
             }
 
             finally {
@@ -90,48 +90,48 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
         return () => {
             controller.abort();
         }
-    }, 
-    
-     [
+    },
+
+        [
             filters.search,
-    filters.newsSite,
-    ordering,
-    offset,
-        retryCount]);
+            filters.newsSite,
+            ordering,
+            offset,
+            retryCount]);
 
-        //Move to next page
-        const goToNextPage = useCallback(() => {
-if(nextUrl) {
-    setOffset((currentOffset) => currentOffset + ARTICLES_PER_PAGE);
-}
-        }, [nextUrl]);
+    //Move to next page
+    const goToNextPage = useCallback(() => {
+        if (nextUrl) {
+            setOffset((currentOffset) => currentOffset + ARTICLES_PER_PAGE);
+        }
+    }, [nextUrl]);
 
-                //Move to previous page
-        const goToPreviousPage = useCallback(() => {
-if(previousUrl) {
-    setOffset((currentOffset) => Math.max(0, currentOffset - ARTICLES_PER_PAGE));
-}
-        }, [previousUrl]);
+    //Move to previous page
+    const goToPreviousPage = useCallback(() => {
+        if (previousUrl) {
+            setOffset((currentOffset) => Math.max(0, currentOffset - ARTICLES_PER_PAGE));
+        }
+    }, [previousUrl]);
 
     const retry = useCallback(() => {
         setRetryCount((previous) => previous + 1);
     }, []);
 
-      // Calculate current page
-  const currentPage =
-    Math.floor(offset / ARTICLES_PER_PAGE) + 1;
+    // Calculate current page
+    const currentPage =
+        Math.floor(offset / ARTICLES_PER_PAGE) + 1;
 
     return {
-     articles,
-    loading,
-    error,
-    totalCount,
-    currentPage,
-    hasNextPage: nextUrl !== null,
-    hasPreviousPage: previousUrl !== null,
-    goToNextPage,
-    goToPreviousPage,
-    retry,
+        articles,
+        loading,
+        error,
+        totalCount,
+        currentPage,
+        hasNextPage: nextUrl !== null,
+        hasPreviousPage: previousUrl !== null,
+        goToNextPage,
+        goToPreviousPage,
+        retry,
     }
 }
 
