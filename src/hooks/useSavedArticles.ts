@@ -106,6 +106,7 @@ setSavedArticles([]);
     }, []); 
 
     return {
+        savedArticles,
         isSaved,
         toggleSaved,
         removeAllArticles,
