@@ -11,10 +11,13 @@ import ArticleControls from "../components/articles/ArticleControls";
 import ArticleGrid from "../components/articles/ArticleGrid";
 
 import useArticles from "../hooks/useArticles";
+import useSavedArticles from "../hooks/useSavedArticles";
 
 import type {
   ArticleSortOrder,
 } from "../hooks/useArticles";
+import SavedArticles from "../components/articles/SavedArticles";
+
 
 const Home = () => {
 
@@ -61,6 +64,14 @@ const Home = () => {
     newsSite,
     sortOrder,
   });
+
+  const {
+    savedArticles,
+    isSaved,
+    toggleSaved,
+    removeArticle: removeSaved,
+    removeAllArticles: clearSaved,
+  } = useSavedArticles();
 
   // Generate publisher options from loaded articles
   const newsSites = useMemo(() => {
@@ -150,6 +161,8 @@ const Home = () => {
               loading={loading}
               error={error}
               onRetry={retry}
+              isSaved={isSaved}
+              onToggleSave={toggleSaved}
             />
 
             {/* Results count */}
@@ -190,6 +203,14 @@ const Home = () => {
             )}
 
           </div>
+
+          <SavedArticles
+            savedArticles={savedArticles}
+            onRemove={removeSaved}
+            onClear={clearSaved}
+            isSaved={isSaved}
+            onToggleSave={toggleSaved}
+          />
 
         </section>
 
