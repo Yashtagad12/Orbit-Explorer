@@ -2,7 +2,6 @@
 import { AlertCircle, RefreshCw, Newspaper } from "lucide-react";
 
 import type { Article } from "../../types/article.types";
-import useSavedArticles from "../../hooks/useSavedArticles";
 import ArticleCard from "./ArticleCard";
 
 interface ArticleGridProps {
@@ -10,6 +9,8 @@ interface ArticleGridProps {
   loading: boolean;
   error: string | null;
   onRetry: () => void;
+  isSaved: (articleId: number) => boolean;
+  onToggleSave: (article: Article) => void;
 }
 
 const ArticleGrid = ({
@@ -17,9 +18,9 @@ const ArticleGrid = ({
   loading,
   error,
   onRetry,
+  isSaved,
+  onToggleSave,
 }: ArticleGridProps) => {
-  const { isSaved, toggleSaved } = useSavedArticles();
-
   // Loading state
   if (loading) {
     return (
@@ -78,7 +79,7 @@ const ArticleGrid = ({
           key={article.id}
           article={article}
           isSaved={isSaved(article.id)}
-          onToggleSaved={toggleSaved}
+          onToggleSaved={onToggleSave}
         />
       ))}
     </div>
