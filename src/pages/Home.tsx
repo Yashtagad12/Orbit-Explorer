@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 import Navbar from "../components/comman/Navbar";
@@ -12,15 +11,12 @@ import ArticleGrid from "../components/articles/ArticleGrid";
 
 import useArticles from "../hooks/useArticles";
 import useSavedArticles from "../hooks/useSavedArticles";
-
-import type {
-  ArticleSortOrder,
-} from "../hooks/useArticles";
+import type { Article } from "../types/article.types";
+import type { ArticleSortOrder } from "../hooks/useArticles";
 import SavedArticles from "../components/articles/SavedArticles";
-
+import ArticleDetails from "../components/articles/ArticleDetails";
 
 const Home = () => {
-
   // Search input state
   const [searchInput, setSearchInput] = useState<string>("");
 
@@ -31,12 +27,12 @@ const Home = () => {
   const [newsSite, setNewsSite] = useState<string>("");
 
   // Sorting preference
-  const [sortOrder, setSortOrder] =
-    useState<ArticleSortOrder>("latest");
+  const [sortOrder, setSortOrder] = useState<ArticleSortOrder>("latest");
+
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
   // Wait briefly after typing before searching
   useEffect(() => {
-
     const timeoutId = window.setTimeout(() => {
       setSearch(searchInput.trim());
     }, 450);
@@ -44,22 +40,10 @@ const Home = () => {
     return () => {
       window.clearTimeout(timeoutId);
     };
-
   }, [searchInput]);
 
   // Fetch articles using the selected filters
-  const {
-    articles,
-    loading,
-    error,
-    totalCount,
-    currentPage,
-    hasNextPage,
-    hasPreviousPage,
-    goToNextPage,
-    goToPreviousPage,
-    retry,
-  } = useArticles({
+  const { articles, loading, error, retry } = useArticles({
     search,
     newsSite,
     sortOrder,
@@ -75,15 +59,9 @@ const Home = () => {
 
   // Generate publisher options from loaded articles
   const newsSites = useMemo(() => {
-
     return Array.from(
-      new Set(
-        articles
-          .map((article) => article.news_site)
-          .filter(Boolean)
-      )
+      new Set(articles.map((article) => article.news_site).filter(Boolean)),
     ).sort((a, b) => a.localeCompare(b));
-
   }, [articles]);
 
   // Clear all filters
@@ -94,68 +72,38 @@ const Home = () => {
     setSortOrder("latest");
   };
 
-  // Handle publisher changes
-  const handleNewsSiteChange = (value: string) => {
-    setNewsSite(value);
-  };
-
-  // Handle sorting changes
-  const handleSortChange = (value: ArticleSortOrder) => {
-    setSortOrder(value);
-  };
-
   return (
     <>
       <Navbar />
 
-      <main>
+      {selectedArticle ? (
+        <ArticleDetails
+          article={selectedArticle}
+          isSaved={isSaved(selectedArticle.id)}
+          onBack={() => setSelectedArticle(null)}
+          onToggleSave={toggleSaved}
+        />
+      ) : (
+        <>
+          <Hero />
 
-        <Hero />
+          <DiscoverySection />
 
-        <DiscoverySection />
+          {/* Existing Articles Section */}
+          <section className="articles-section" id="discover">
+            {/* Keep your existing section heading here */}
 
-        {/* Latest space articles */}
-        <section
-          className="articles-section"
-          id="latest-news"
-        >
-
-          <div className="articles-container">
-
-            {/* Section heading */}
-            <div className="articles-heading">
-
-              <div>
-                <span className="section-eyebrow">
-                  THE LATEST FROM SPACE
-                </span>
-
-                <h2>
-                  Explore the <span>Universe</span>
-                </h2>
-              </div>
-
-              <p>
-                Stay connected with the latest missions,
-                scientific discoveries, and extraordinary
-                developments happening beyond our planet.
-              </p>
-
-            </div>
-
-            {/* Search and filters */}
             <ArticleControls
               search={searchInput}
               newsSite={newsSite}
               sortOrder={sortOrder}
               newsSites={newsSites}
               onSearchChange={setSearchInput}
-              onNewsSiteChange={handleNewsSiteChange}
-              onSortChange={handleSortChange}
+              onNewsSiteChange={setNewsSite}
+              onSortChange={setSortOrder}
               onClear={clearFilters}
             />
 
-            {/* Article results */}
             <ArticleGrid
               articles={articles}
               loading={loading}
@@ -163,46 +111,11 @@ const Home = () => {
               onRetry={retry}
               isSaved={isSaved}
               onToggleSave={toggleSaved}
+              onReadArticle={setSelectedArticle}
             />
 
-            {/* Results count */}
-            {!loading && !error && articles.length > 0 && (
-              <p className="articles-count">
-                Showing {articles.length} articles on this page
-                out of {totalCount} matching articles
-              </p>
-            )}
-
-            {/* Pagination */}
-            {!loading && !error && articles.length > 0 && (
-              <div className="article-pagination">
-
-                <button
-                  type="button"
-                  onClick={goToPreviousPage}
-                  disabled={!hasPreviousPage}
-                  className="pagination-button"
-                >
-                  Previous
-                </button>
-
-                <span className="pagination-current">
-                  Page {currentPage}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={goToNextPage}
-                  disabled={!hasNextPage}
-                  className="pagination-button"
-                >
-                  Next
-                </button>
-
-              </div>
-            )}
-
-          </div>
+            {/* Keep your existing result count and pagination here */}
+          </section>
 
           <SavedArticles
             savedArticles={savedArticles}
@@ -210,11 +123,10 @@ const Home = () => {
             onClear={clearSaved}
             isSaved={isSaved}
             onToggleSave={toggleSaved}
+            onReadArticle={setSelectedArticle}
           />
-
-        </section>
-
-      </main>
+        </>
+      )}
 
       <Footer />
     </>
