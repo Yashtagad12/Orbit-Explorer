@@ -1,5 +1,5 @@
 import { Bookmark, BookmarkX, Trash2 } from "lucide-react";
-import type { SavedArticle } from "../../types/api.types";
+import type { SavedArticle, Article } from "../../types/api.types";
 import ArticleCard from "./ArticleCard";
 
 interface SavedArticlesProps {
@@ -8,6 +8,7 @@ interface SavedArticlesProps {
   onClear: () => void;
   isSaved: (articleId: number) => boolean;
   onToggleSave: (article: SavedArticle["article"]) => void;
+  onReadArticle: (article: Article) => void;
 }
 const SavedArticles = ({
   savedArticles,
@@ -15,6 +16,7 @@ const SavedArticles = ({
   onClear,
   isSaved,
   onToggleSave,
+  onReadArticle,
 }: SavedArticlesProps) => {
   return (
     <section className="saved-section" id="saved">
@@ -74,6 +76,7 @@ const SavedArticles = ({
                   article={savedItem.article}
                   isSaved={isSaved(savedItem.article.id)}
                   onToggleSaved={onToggleSave}
+                  onReadArticle={onReadArticle}
                 />
 
                 <div className="saved-article-footer">
