@@ -1,14 +1,24 @@
 import type { Article } from "../../types/article.types";
-import { ArrowUpRight, Bookmark, CalendarDays, ExternalLink } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bookmark,
+  CalendarDays,
+  ArrowRight
+} from "lucide-react";
 
 interface ArticleProps {
   article: Article;
   isSaved: boolean;
   onToggleSaved: (article: Article) => void;
+  onReadArticle: (article: Article) => void;
 }
 
-const ArticleCard = ({ article, isSaved, onToggleSaved }: ArticleProps) => {
-
+const ArticleCard = ({
+  article,
+  isSaved,
+  onToggleSaved,
+  onReadArticle,
+}: ArticleProps) => {
   const formattedDate = new Date(article.published_at);
 
   const dateLabel = Number.isNaN(formattedDate.getTime())
@@ -20,7 +30,6 @@ const ArticleCard = ({ article, isSaved, onToggleSaved }: ArticleProps) => {
       }).format(formattedDate);
 
   return (
-
     <article className="article-card">
       <div className="article-image-wrapper">
         <a
@@ -80,28 +89,25 @@ const ArticleCard = ({ article, isSaved, onToggleSaved }: ArticleProps) => {
       </div>
 
       <div className="article-main">
-      <h3 className="article-title">
-        <a href={article.url} target="_blank" rel="noopener noreferrer">
-          {article.title}
-        </a>
-      </h3>
+        <h3 className="article-title">
+          <a href={article.url} target="_blank" rel="noopener noreferrer">
+            {article.title}
+          </a>
+        </h3>
 
-      <p className="article-summary">
-        {article.summary || "No summary is available for this article."}
-      </p>
+        <p className="article-summary">
+          {article.summary || "No summary is available for this article."}
+        </p>
 
-      <a
-        href={article.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="article-read-more"
-      >
-        Read Full Story
-        <ExternalLink size={15} />
-      </a>
+        <button
+          type="button"
+          className="article-read-more"
+          onClick={() => onReadArticle(article)}
+        >
+                    Explore Story
+          <ArrowRight size={16} />
+        </button>
       </div>
-
-
     </article>
   );
 };
