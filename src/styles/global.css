@@ -1853,6 +1853,356 @@ margin: 15px;
 
 
 /* =========================================
+   ARTICLE DETAILS PAGE
+========================================= */
+
+.article-details-page {
+  min-height: 80vh;
+  padding: 35px 7% 100px;
+  background: #0c1022;
+}
+
+/* Back Navigation */
+
+.article-details-navigation {
+  max-width: 1100px;
+  margin: 0 auto 35px;
+}
+
+.article-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #c4b5fd;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.article-back-button:hover {
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.4);
+  transform: translateX(-3px);
+}
+
+/* Main Article Container */
+
+.article-details {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Article Header */
+
+.article-details-header {
+  margin-bottom: 35px;
+}
+
+.article-details-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px 13px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 30px;
+  background: rgba(167, 139, 250, 0.1);
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.article-details-title {
+  max-width: 900px;
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 5vw, 53px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+}
+
+.article-details-subtitle {
+  max-width: 850px;
+  margin: 0;
+  color: #a1a1b5;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Article Metadata */
+
+.article-details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 25px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article-details-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1b5;
+  font-size: 13px;
+}
+
+.article-details-meta-item svg {
+  color: #a78bfa;
+}
+
+/* Save Button */
+
+.article-details-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 11px 17px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 9px;
+  background: rgba(167, 139, 250, 0.1);
+  color: #c4b5fd;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.article-details-save-button:hover,
+.article-details-save-button.saved {
+  background: #a78bfa;
+  color: #17172f;
+  border-color: #a78bfa;
+}
+
+/* Featured Image */
+
+.article-details-image-wrapper {
+  width: 100%;
+  height: clamp(260px, 48vw, 520px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: #17172f;
+}
+
+.article-details-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Article Content */
+
+.article-details-content {
+  max-width: 850px;
+  margin: 55px auto 0;
+}
+
+.article-body-heading {
+  margin-bottom: 22px;
+}
+
+.article-body-heading span {
+  display: block;
+  margin-bottom: 10px;
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.article-body-heading h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.article-details-summary {
+  margin: 0;
+  color: #c0c0d0;
+  font-size: 16px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+/* Original Publisher Card */
+
+.article-source-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+  padding: 25px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 15px;
+  background: rgba(167, 139, 250, 0.055);
+}
+
+.article-source-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.15);
+  color: #c4b5fd;
+}
+
+.article-source-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.article-source-info h3 {
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.article-source-info p {
+  margin: 0;
+  color: #a1a1b5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.article-source-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 16px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #a78bfa;
+  color: #17172f;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.article-source-link:hover {
+  background: #c4b5fd;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE ARTICLE DETAILS
+========================================= */
+
+@media (max-width: 768px) {
+  .article-details-page {
+    padding: 30px 5% 75px;
+  }
+
+  .article-details-title {
+    font-size: clamp(28px, 6vw, 40px);
+    letter-spacing: -0.8px;
+  }
+
+  .article-details-subtitle {
+    font-size: 14px;
+  }
+
+  .article-details-meta {
+    gap: 15px;
+  }
+
+  .article-details-image-wrapper {
+    border-radius: 13px;
+  }
+
+  .article-details-content {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 550px) {
+  .article-details-page {
+    padding: 25px 5% 60px;
+  }
+
+  .article-details-navigation {
+    margin-bottom: 25px;
+  }
+
+  .article-details-title {
+    font-size: 29px;
+    line-height: 1.25;
+  }
+
+  .article-details-subtitle {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .article-details-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .article-details-image-wrapper {
+    height: 250px;
+  }
+
+  .article-details-content {
+    margin-top: 35px;
+  }
+
+  .article-body-heading h2 {
+    font-size: 23px;
+  }
+
+  .article-details-summary {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .article-source-card {
+    flex-wrap: wrap;
+    padding: 19px;
+    gap: 13px;
+  }
+
+  .article-source-info {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .article-source-link {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-back-button,
+  .article-details-save-button,
+  .article-source-link {
+    transition: none;
+  }
+}
+
+/* =========================================
    7. FOOTER
 ========================================= */
 
