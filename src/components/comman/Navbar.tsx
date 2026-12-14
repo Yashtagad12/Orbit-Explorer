@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Telescope, X, Menu, ArrowUpRight } from "lucide-react";
+import savedCount from "../../hooks/useSavedArticles";
 
 interface Navlink {
   label: string;
@@ -15,6 +16,7 @@ const navitems: Navlink[] = [
 
 const Navbar = () => {
   const [isOpenMenu, setIsOpenMenu] = useState<boolean>(false);
+  const { SavedCount } = savedCount();
 
   return (
     <header className="navbar">
@@ -39,6 +41,10 @@ const Navbar = () => {
             ))}
           </ul>
         </nav>
+
+        <span className="saved-nav-count">
+          {SavedCount}
+</span>
 
         {/* Desktop CTA */}
         <a href="#discover" className="navbar-cta">
