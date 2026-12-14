@@ -11,6 +11,7 @@ interface ArticleGridProps {
   onRetry: () => void;
   isSaved: (articleId: number) => boolean;
   onToggleSave: (article: Article) => void;
+    onReadArticle: (article: Article) => void;
 }
 
 const ArticleGrid = ({
@@ -20,6 +21,7 @@ const ArticleGrid = ({
   onRetry,
   isSaved,
   onToggleSave,
+  onReadArticle,
 }: ArticleGridProps) => {
   // Loading state
   if (loading) {
@@ -80,6 +82,7 @@ const ArticleGrid = ({
           article={article}
           isSaved={isSaved(article.id)}
           onToggleSaved={onToggleSave}
+          onReadArticle={onReadArticle}
         />
       ))}
     </div>
