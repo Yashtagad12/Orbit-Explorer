@@ -1,11 +1,12 @@
 import type { ArticleApiResponse } from './../types/api.types';
-
+import type { ArticleCategory } from "../types/article.types";
 
 const API_BASE_URL = "https://api.spaceflightnewsapi.net/v4";
 
 export const ARTICLES_PER_PAGE = 9;
 
 export interface ArticleQueryParams {
+    category?: ArticleCategory;
   search?: string;
   newsSite?: string;
   ordering?: "published_at" | "-published_at";
@@ -13,40 +14,68 @@ export interface ArticleQueryParams {
   limit?: number;
 }
 
-export const getArticles = async (params: ArticleQueryParams = {},
-  signal?: AbortSignal): Promise<ArticleApiResponse> => {
+// Get the correct endpoint for the selected category
+const getCategoryEndpoint = (
+  category: ArticleCategory
+): string => {
+  const endpoints: Record<ArticleCategory, string> = {
+    all: "articles",
+    articles: "articles",
+    blogs: "blogs",
+    reports: "reports",
+  };
 
-  // Query URL params
+  return endpoints[category];
+};
+
+// Fetch discovery content from the API
+export async function getDiscoveryItems(
+  params: ArticleQueryParams = {},
+  signal?: AbortSignal
+): Promise<ArticleApiResponse> {
+
+  const category = params.category ?? "all";
+
+  const endpoint = getCategoryEndpoint(category);
+
   const queryParams = new URLSearchParams();
 
-  queryParams.set("limit", String(params.limit ?? ARTICLES_PER_PAGE));
-  queryParams.set("offset", String(params.offset ?? 0));
-  queryParams.set("ordering", params.ordering ?? "-published_at");
+  queryParams.set(
+    "limit",
+    String(params.limit ?? ARTICLES_PER_PAGE)
+  );
 
-  // Add search
+  queryParams.set(
+    "offset",
+    String(params.offset ?? 0)
+  );
+
+  queryParams.set(
+    "ordering",
+    params.ordering ?? "-published_at"
+  );
+
   if (params.search?.trim()) {
     queryParams.set("search", params.search.trim());
   }
 
-  // Add publisher filter
   if (params.newsSite) {
     queryParams.set("news_site", params.newsSite);
   }
 
-  const requestURL = `${API_BASE_URL}/articles/?${queryParams.toString()}`;
+  const requestUrl =
+    `${API_BASE_URL}/${endpoint}/?${queryParams.toString()}`;
 
-  // Send HTTP request
-  const response = await fetch(requestURL, { signal, });
+  const response = await fetch(requestUrl, { signal });
 
-  //Reuest check for success and failure
   if (!response.ok) {
-    throw new Error(`Unable to fetch details. Server issue: ${response.status}`);
+    throw new Error(
+      `Unable to fetch ${category} content. Server responded with ${response.status}.`
+    );
   }
 
-  //To store response in JSON format using a data variable
   const data: unknown = await response.json();
 
-  //Response Validation
   if (
     typeof data !== "object" ||
     data === null ||
@@ -55,7 +84,7 @@ export const getArticles = async (params: ArticleQueryParams = {},
     !Array.isArray(data.results) ||
     typeof data.count !== "number"
   ) {
-    throw new Error("The API returned an unwanted response.")
+    throw new Error("The API returned an invalid response.");
   }
   return data as ArticleApiResponse;
 
