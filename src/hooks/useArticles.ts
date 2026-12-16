@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from "react"
-import type { Article } from "../types/article.types";
-import { getArticles, type ArticleQueryParams, ARTICLES_PER_PAGE, } from "../services/articleService";
+import type { Article, ArticleCategory } from "../types/article.types";
+import { getDiscoveryItems, ARTICLES_PER_PAGE, type ArticleQueryParams } from "../services/articleService";
 
 
 export type ArticleSortOrder = | "latest" | "oldest";
 
 //Hook filter options
 export interface ArticleFilters {
+    category: ArticleCategory;
     search: string;
     newsSite: string;
     sortOrder: ArticleSortOrder;
@@ -35,8 +36,29 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
     const [offset, setOffset] = useState<number>(0);
     const [retryCount, setRetryCount] = useState<number>(0);
 
+    // Pagination state
+    const [pagination, setPagination] = useState<{
+        filterKey: string;
+        offset: number;
+    }>({
+        filterKey: "",
+        offset: 0,
+    });
+
     const ordering: ArticleQueryParams["ordering"] = filters.sortOrder === "latest" ? "-published_at" : "published_at";
 
+    // Identify the currently active filters
+    const filterKey = JSON.stringify({
+        category: filters.category,
+        search: filters.search,
+        newsSite: filters.newsSite,
+        ordering,
+    });
+
+    const offSet =
+        pagination.filterKey === filterKey
+            ? pagination.offset
+            : 0;
 
     // useEffect for APi response running and dependecy target
     useEffect(() => {
@@ -48,7 +70,8 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
                 setLoading(true);
                 setError(null);
 
-                const response = await getArticles({
+                const response = await getDiscoveryItems({
+                     category: filters.category,
                     search: filters.search,
                     newsSite: filters.newsSite,
                     ordering,
@@ -63,6 +86,7 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
             }
 
             catch (caughtError: unknown) {
+
                 if (caughtError instanceof Error &&
                     caughtError.name === "AbortError") {
                     return;
@@ -72,7 +96,6 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
 
                 setArticles([]);
                 setTotalCount(0);
-
                 setNextUrl(null);
                 setPreviousUrl(null);
             }
@@ -93,25 +116,37 @@ const useArticles = (filters: ArticleFilters): useArticlesResult => {
     },
 
         [
+            filters.category,
             filters.search,
             filters.newsSite,
             ordering,
             offset,
-            retryCount]);
+            retryCount,
+        ]);
 
     //Move to next page
     const goToNextPage = useCallback(() => {
+
         if (nextUrl) {
-            setOffset((currentOffset) => currentOffset + ARTICLES_PER_PAGE);
+             setPagination({
+        filterKey,
+        offset: offset + ARTICLES_PER_PAGE,
+      });
         }
-    }, [nextUrl]);
+    }, [nextUrl,  filterKey, offset]);
 
     //Move to previous page
     const goToPreviousPage = useCallback(() => {
         if (previousUrl) {
-            setOffset((currentOffset) => Math.max(0, currentOffset - ARTICLES_PER_PAGE));
+             setPagination({
+        filterKey,
+        offset: Math.max(
+          0,
+          offset - ARTICLES_PER_PAGE
+        ),
+      });
         }
-    }, [previousUrl]);
+    }, [previousUrl, filterKey, offset]);
 
     const retry = useCallback(() => {
         setRetryCount((previous) => previous + 1);
