@@ -15,6 +15,10 @@ import type { Article } from "../types/article.types";
 import type { ArticleSortOrder } from "../hooks/useArticles";
 import SavedArticles from "../components/articles/SavedArticles";
 import ArticleDetails from "../components/articles/ArticleDetails";
+import type { ArticleCategory } from "../types/article.types";
+
+import CategoryTabs from "../components/articles/CategoryTabs";
+import FeaturedArticle from "../components/articles/FeaturedArticle";
 
 const Home = () => {
   // Search input state
@@ -31,6 +35,8 @@ const Home = () => {
 
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
+  const [category, setCategory] = useState<ArticleCategory>("all");
+
   // Wait briefly after typing before searching
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -43,7 +49,13 @@ const Home = () => {
   }, [searchInput]);
 
   // Fetch articles using the selected filters
-  const { articles, loading, error, retry } = useArticles({
+  const {
+    articles,
+    loading,
+    error,
+    retry,
+  } = useArticles({
+    category,
     search,
     newsSite,
     sortOrder,
@@ -72,6 +84,10 @@ const Home = () => {
     setSortOrder("latest");
   };
 
+  const featuredArticle = articles[0] ?? null;
+
+  const remainingArticles = articles.slice(1);
+
   return (
     <>
       <Navbar />
@@ -93,6 +109,14 @@ const Home = () => {
           <section className="articles-section" id="discover">
             {/* Keep your existing section heading here */}
 
+            <CategoryTabs
+              category={category}
+              onCategoryChange={(selectedCategory) => {
+                setCategory(selectedCategory);
+                setNewsSite("");
+              }}
+            />
+
             <ArticleControls
               search={searchInput}
               newsSite={newsSite}
@@ -104,8 +128,17 @@ const Home = () => {
               onClear={clearFilters}
             />
 
+            {!loading && !error && featuredArticle && (
+              <FeaturedArticle
+                article={featuredArticle}
+                isSaved={isSaved(featuredArticle.id)}
+                onToggleSaved={toggleSaved}
+                onReadArticle={setSelectedArticle}
+              />
+            )}
+
             <ArticleGrid
-              articles={articles}
+              articles={remainingArticles}
               loading={loading}
               error={error}
               onRetry={retry}
