@@ -54,6 +54,7 @@ const ArticleControls = ({
         <select
           value={newsSite}
           onChange={(event) => onNewsSiteChange(event.target.value)}
+          className="article-filter"
           aria-label="Filter by publisher"
         >
           <option value="">All Publishers</option>
