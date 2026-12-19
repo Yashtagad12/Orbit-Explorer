@@ -24,6 +24,7 @@ interface UseLaunchesResult {
   goToNextPage: () => void;
   goToPreviousPage: () => void;
   retry: () => void;
+  resetPage: () => void;
 }
 
 const useLaunches = (
@@ -130,6 +131,10 @@ const useLaunches = (
   const currentPage =
     Math.floor(offset / LAUNCHES_PER_PAGE) + 1;
 
+    const resetPage = useCallback(() => {
+  setOffset(0);
+}, []);
+
   return {
     launches,
     loading,
@@ -141,6 +146,7 @@ const useLaunches = (
     goToNextPage,
     goToPreviousPage,
     retry,
+    resetPage,
   };
 };
 
