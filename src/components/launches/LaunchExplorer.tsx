@@ -1,24 +1,18 @@
 import { useEffect, useState } from "react";
-import {
-  Search,
-  Rocket,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { Search, Rocket, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Launch } from "../../types/launch.types";
 import useLaunches from "../../hooks/useLaunches";
 import LaunchGrid from "./LaunchGrid";
 
 interface LaunchExplorerProps {
-    onSelectLaunch: (launch: Launch) => void;
+  onSelectLaunch: (launch: Launch) => void;
 }
 
-const LaunchExplorer = ({onSelectLaunch} : LaunchExplorerProps) => {
-
+const LaunchExplorer = ({ onSelectLaunch }: LaunchExplorerProps) => {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
 
-    const {
+  const {
     launches,
     loading,
     error,
@@ -28,23 +22,18 @@ const LaunchExplorer = ({onSelectLaunch} : LaunchExplorerProps) => {
     hasPreviousPage,
     goToNextPage,
     goToPreviousPage,
-    resetPage,
     retry,
   } = useLaunches(search);
 
-useEffect(() => {
-const TimeoutId = window.setTimeout(() => {
-    setSearch(searchInput.trim());
-},600);
+  useEffect(() => {
+    const TimeoutId = window.setTimeout(() => {
+      setSearch(searchInput.trim());
+    }, 600);
 
-return () => {
-    window.clearTimeout(TimeoutId);
-}
-},[searchInput]);
-
-useEffect(() => {
-    resetPage();
-},[search ,resetPage]);
+    return () => {
+      window.clearTimeout(TimeoutId);
+    };
+  }, [searchInput]);
 
   return (
     <section className="launch-explorer" id="launches">
@@ -58,8 +47,8 @@ useEffect(() => {
           <h2>Upcoming Launches</h2>
 
           <p>
-            Explore upcoming rocket launches and discover
-            the missions taking humanity beyond Earth.
+            Explore upcoming rocket launches and discover the missions taking
+            humanity beyond Earth.
           </p>
         </div>
 
@@ -74,9 +63,7 @@ useEffect(() => {
         <input
           type="search"
           value={searchInput}
-          onChange={(event) =>
-            setSearchInput(event.target.value)
-          }
+          onChange={(event) => setSearchInput(event.target.value)}
           placeholder="Search rockets, missions, agencies..."
           aria-label="Search upcoming launches"
         />
@@ -113,11 +100,7 @@ useEffect(() => {
 
           <span>Page {currentPage}</span>
 
-          <button
-            type="button"
-            disabled={!hasNextPage}
-            onClick={goToNextPage}
-          >
+          <button type="button" disabled={!hasNextPage} onClick={goToNextPage}>
             Next
             <ChevronRight size={17} />
           </button>

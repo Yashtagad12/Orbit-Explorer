@@ -1,3 +1,4 @@
+
 import {
   useCallback,
   useEffect,
@@ -11,9 +12,7 @@ import {
   LAUNCHES_PER_PAGE,
 } from "../services/launchService";
 
-
-// Hook return type
-interface UseLaunchesResult {
+interface UseLaunchesResult { 
   launches: Launch[];
   loading: boolean;
   error: string | null;
@@ -24,51 +23,56 @@ interface UseLaunchesResult {
   goToNextPage: () => void;
   goToPreviousPage: () => void;
   retry: () => void;
-  resetPage: () => void;
 }
 
 const useLaunches = (
-   search: string
+  search: string
 ): UseLaunchesResult => {
-
   const [launches, setLaunches] = useState<Launch[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [totalCount, setTotalCount] = useState<number>(0);
+  const [totalCount, setTotalCount] = useState(0);
 
   const [nextUrl, setNextUrl] = useState<string | null>(null);
   const [previousUrl, setPreviousUrl] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
 
-  const [offset, setOffset] = useState<number>(0);
-  const [retryCount, setRetryCount] = useState<number>(0);
+  const [pagination, setPagination] = useState({
+    searchKey: "",
+    offset: 0,
+  });
 
- 
-  // Fetch discovery content
+  const offset =
+    pagination.searchKey === search
+      ? pagination.offset
+      : 0;
+
   useEffect(() => {
 
     const controller = new AbortController();
 
     const fetchLaunches = async (): Promise<void> => {
-
       try {
         setLoading(true);
         setError(null);
 
         const response = await getUpcomingLaunches(
           {
-             search,
+            search,
             offset,
             limit: LAUNCHES_PER_PAGE,
           },
           controller.signal
         );
 
-         setLaunches(response.results);
+        setLaunches(response.results);
         setTotalCount(response.count);
         setNextUrl(response.next);
         setPreviousUrl(response.previous);
 
-      } catch (caughtError: unknown) {
+      } catch (caughtError: unknown)
+      
+      {
 
         if (
           caughtError instanceof Error &&
@@ -80,7 +84,7 @@ const useLaunches = (
         setError(
           caughtError instanceof Error
             ? caughtError.message
-            : "Something went wrong while loading content."
+            : "Something went wrong while loading launches."
         );
 
         setLaunches([]);
@@ -88,8 +92,8 @@ const useLaunches = (
         setNextUrl(null);
         setPreviousUrl(null);
 
-      } finally {
-
+      } finally 
+      {
         if (!controller.signal.aborted) {
           setLoading(false);
         }
@@ -101,52 +105,44 @@ const useLaunches = (
     return () => {
       controller.abort();
     };
-
-  }, [
-   search, offset, retryCount]
-  );
+  }, [search, offset, retryCount]);
 
   const goToNextPage = useCallback(() => {
     if (nextUrl) {
-      setOffset((currentOffset) =>
-        currentOffset + LAUNCHES_PER_PAGE
-      );
+      setPagination({
+        searchKey: search,
+        offset: offset + LAUNCHES_PER_PAGE,
+      });
     }
-  }, [nextUrl]);
+  }, [nextUrl, search, offset]);
 
   const goToPreviousPage = useCallback(() => {
     if (previousUrl) {
-      setOffset((currentOffset) =>
-        Math.max(0, currentOffset - LAUNCHES_PER_PAGE)
-      );
+      setPagination({
+        searchKey: search,
+        offset: Math.max(
+          0,
+          offset - LAUNCHES_PER_PAGE
+        ),
+      });
     }
-  }, [previousUrl]);
+  }, [previousUrl, search, offset]);
 
-  // Retry API request
   const retry = useCallback(() => {
     setRetryCount((previous) => previous + 1);
   }, []);
-
-  // Calculate current page
-  const currentPage =
-    Math.floor(offset / LAUNCHES_PER_PAGE) + 1;
-
-    const resetPage = useCallback(() => {
-  setOffset(0);
-}, []);
 
   return {
     launches,
     loading,
     error,
     totalCount,
-    currentPage,
+    currentPage: Math.floor(offset / LAUNCHES_PER_PAGE) + 1,
     hasNextPage: nextUrl !== null,
     hasPreviousPage: previousUrl !== null,
     goToNextPage,
     goToPreviousPage,
     retry,
-    resetPage,
   };
 };
 
