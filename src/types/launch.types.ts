@@ -63,10 +63,10 @@ export interface Launch {
     abbrev: string;
   } | null;
   image: LaunchImage | null;
-  launch_service_provider: LaunchProvider;
+  launch_service_provider: LaunchProvider | null;
   rocket: LaunchRocket;
   mission: LaunchMission | null;
-  pad: LaunchPad;
+  pad: LaunchPad | null;
   webcast_live: boolean;
   vid_urls: {
     url: string;
