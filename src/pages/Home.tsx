@@ -19,6 +19,10 @@ import type { ArticleCategory } from "../types/article.types";
 
 import CategoryTabs from "../components/articles/CategoryTabs";
 import FeaturedArticle from "../components/articles/FeaturedArticle";
+import type { Launch } from "../types/launch.types";
+
+import LaunchExplorer from "../components/launches/LaunchExplorer";
+import LaunchDetails from "../components/launches/LaunchDetails";
 
 const Home = () => {
   // Search input state
@@ -37,6 +41,8 @@ const Home = () => {
 
   const [category, setCategory] = useState<ArticleCategory>("all");
 
+  const [selectedLaunch, setSelectedLaunch] = useState<Launch | null>(null);
+
   // Wait briefly after typing before searching
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -49,12 +55,7 @@ const Home = () => {
   }, [searchInput]);
 
   // Fetch articles using the selected filters
-  const {
-    articles,
-    loading,
-    error,
-    retry,
-  } = useArticles({
+  const { articles, loading, error, retry } = useArticles({
     category,
     search,
     newsSite,
@@ -88,78 +89,89 @@ const Home = () => {
 
   const remainingArticles = articles.slice(1);
 
+  if (selectedLaunch) {
+    return (
+      <LaunchDetails
+        launch={selectedLaunch}
+        onBack={() => setSelectedLaunch(null)}
+      />
+    );
+  }
+
+  if (selectedArticle) {
+    return (
+      <ArticleDetails
+        article={selectedArticle}
+        isSaved={isSaved(selectedArticle.id)}
+        onBack={() => setSelectedArticle(null)}
+        onToggleSave={toggleSaved}
+      />
+    );
+  }
+
   return (
     <>
       <Navbar />
 
-      {selectedArticle ? (
-        <ArticleDetails
-          article={selectedArticle}
-          isSaved={isSaved(selectedArticle.id)}
-          onBack={() => setSelectedArticle(null)}
-          onToggleSave={toggleSaved}
+      <Hero />
+
+      <DiscoverySection />
+
+      {/* Existing Articles Section */}
+      <section className="articles-section" id="discover">
+        {/* Keep your existing section heading here */}
+
+        <CategoryTabs
+          category={category}
+          onCategoryChange={(selectedCategory) => {
+            setCategory(selectedCategory);
+            setNewsSite("");
+          }}
         />
-      ) : (
-        <>
-          <Hero />
 
-          <DiscoverySection />
+        <ArticleControls
+          search={searchInput}
+          newsSite={newsSite}
+          sortOrder={sortOrder}
+          newsSites={newsSites}
+          onSearchChange={setSearchInput}
+          onNewsSiteChange={setNewsSite}
+          onSortChange={setSortOrder}
+          onClear={clearFilters}
+        />
 
-          {/* Existing Articles Section */}
-          <section className="articles-section" id="discover">
-            {/* Keep your existing section heading here */}
-
-            <CategoryTabs
-              category={category}
-              onCategoryChange={(selectedCategory) => {
-                setCategory(selectedCategory);
-                setNewsSite("");
-              }}
-            />
-
-            <ArticleControls
-              search={searchInput}
-              newsSite={newsSite}
-              sortOrder={sortOrder}
-              newsSites={newsSites}
-              onSearchChange={setSearchInput}
-              onNewsSiteChange={setNewsSite}
-              onSortChange={setSortOrder}
-              onClear={clearFilters}
-            />
-
-            {!loading && !error && featuredArticle && (
-              <FeaturedArticle
-                article={featuredArticle}
-                isSaved={isSaved(featuredArticle.id)}
-                onToggleSaved={toggleSaved}
-                onReadArticle={setSelectedArticle}
-              />
-            )}
-
-            <ArticleGrid
-              articles={remainingArticles}
-              loading={loading}
-              error={error}
-              onRetry={retry}
-              isSaved={isSaved}
-              onToggleSave={toggleSaved}
-              onReadArticle={setSelectedArticle}
-            />
-
-            {/* Keep your existing result count and pagination here */}
-          </section>
-
-          <SavedArticles
-            savedArticles={savedArticles}
-            onRemove={removeSaved}
-            onClear={clearSaved}
-            isSaved={isSaved}
-            onToggleSave={toggleSaved}
+        {!loading && !error && featuredArticle && (
+          <FeaturedArticle
+            article={featuredArticle}
+            isSaved={isSaved(featuredArticle.id)}
+            onToggleSaved={toggleSaved}
             onReadArticle={setSelectedArticle}
           />
-        </>
-      )}
+        )}
+
+        <ArticleGrid
+          articles={remainingArticles}
+          loading={loading}
+          error={error}
+          onRetry={retry}
+          isSaved={isSaved}
+          onToggleSave={toggleSaved}
+          onReadArticle={setSelectedArticle}
+        />
+
+        {/* Keep your existing result count and pagination here */}
+      </section>
+
+      <SavedArticles
+        savedArticles={savedArticles}
+        onRemove={removeSaved}
+        onClear={clearSaved}
+        isSaved={isSaved}
+        onToggleSave={toggleSaved}
+        onReadArticle={setSelectedArticle}
+      />
+
+      <LaunchExplorer onSelectLaunch={setSelectedLaunch} />
 
       <Footer />
     </>
