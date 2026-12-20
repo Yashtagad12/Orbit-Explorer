@@ -1,5 +1,6 @@
 import { ArrowUpRight, Bookmark, Sparkles } from "lucide-react";
 import type { Article } from "../../types/article.types";
+import { getArticleImageUrl } from "../../services/articleService";
 
 interface FeaturedArticlesProps {
   article: Article;
@@ -19,11 +20,15 @@ const FeaturedArticle = ({
       <div className="featured-article-image">
         <img
           src={
-            article.image_url ||
-            "https://placehold.co/900x600/111827/FFFFFF?text=Space+Discovery"
+            getArticleImageUrl(article)
           }
           alt={article.title}
           loading="lazy"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src =
+              "https://placehold.co/900x600/111827/FFFFFF?text=Space+Discovery";
+          }}
         />
 
         <div className="featured-image-overlay"></div>

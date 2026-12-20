@@ -101,6 +101,11 @@ const ArticleDetails = ({
             }
             alt={article.title}
             className="article-details-image"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src =
+                "https://placehold.co/1200x650/111827/FFFFFF?text=Space+News";
+            }}
           />
         </div>
 

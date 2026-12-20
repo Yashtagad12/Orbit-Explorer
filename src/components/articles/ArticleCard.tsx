@@ -1,4 +1,5 @@
 import type { Article } from "../../types/article.types";
+import { getArticleImageUrl } from "../../services/articleService";
 import {
   ArrowUpRight,
   Bookmark,
@@ -41,10 +42,12 @@ const ArticleCard = ({
           style={{ position: "absolute", inset: 0 }}
         >
           <img
-            src={article.image_url}
+            src={getArticleImageUrl(article)}
             alt={article.title}
             onError={(event) => {
-              event.currentTarget.style.display = "none";
+              event.currentTarget.onerror = null;
+              event.currentTarget.src =
+                "https://placehold.co/900x600/111827/FFFFFF?text=Space+Discovery";
             }}
           />
 

@@ -1,5 +1,6 @@
 import type { ArticleApiResponse } from './../types/api.types';
 import type { ArticleCategory } from "../types/article.types";
+import type { Article } from "../types/article.types";
 
 const API_BASE_URL = "https://api.spaceflightnewsapi.net/v4";
 
@@ -13,6 +14,42 @@ export interface ArticleQueryParams {
   offset?: number;
   limit?: number;
 }
+
+const ARTICLE_FALLBACK_IMAGE =
+  "https://placehold.co/900x600/111827/FFFFFF?text=Space+Discovery";
+
+export const deduplicateArticles = (articles: Article[]): Article[] => {
+  const seenIds = new Set<number>();
+  const seenUrls = new Set<string>();
+  const seenStories = new Set<string>();
+
+  return articles.filter((article) => {
+    const normalizedUrl = article.url.trim().toLowerCase();
+    const storyKey = `${article.news_site.trim().toLowerCase()}|${article.title
+      .trim()
+      .toLowerCase()}`;
+
+    if (
+      seenIds.has(article.id) ||
+      (normalizedUrl && seenUrls.has(normalizedUrl)) ||
+      (storyKey && seenStories.has(storyKey))
+    ) {
+      return false;
+    }
+
+    seenIds.add(article.id);
+
+    if (normalizedUrl) {
+      seenUrls.add(normalizedUrl);
+    }
+
+    seenStories.add(storyKey);
+    return true;
+  });
+};
+
+export const getArticleImageUrl = (article: Article): string =>
+  article.image_url?.trim() || ARTICLE_FALLBACK_IMAGE;
 
 // Get the correct endpoint for the selected category
 const getCategoryEndpoint = (
@@ -86,6 +123,11 @@ export async function getDiscoveryItems(
   ) {
     throw new Error("The API returned an invalid response.");
   }
-  return data as ArticleApiResponse;
+  const responseData = data as ArticleApiResponse;
+
+  return {
+    ...responseData,
+    results: deduplicateArticles(responseData.results),
+  };
 
 }
