@@ -48,7 +48,7 @@ const LaunchDetails = ({ launch, onBack }: LaunchDetailsProps) => {
 
           <h1>{launch.name}</h1>
 
-          <p>{launch.launch_service_provider.name}</p>
+          <p>{launch.launch_service_provider?.name ?? "Provider unavailable"}</p>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ const LaunchDetails = ({ launch, onBack }: LaunchDetailsProps) => {
           <Building2 size={22} />
           <div>
             <span>Launch Provider</span>
-            <h3>{launch.launch_service_provider.name}</h3>
+            <h3>{launch.launch_service_provider?.name ?? "Provider unavailable"}</h3>
           </div>
         </div>
 
@@ -86,8 +86,8 @@ const LaunchDetails = ({ launch, onBack }: LaunchDetailsProps) => {
           <MapPin size={22} />
           <div>
             <span>Launch Location</span>
-            <h3>{launch.pad.location.name}</h3>
-            <p>{launch.pad.name}</p>
+            <h3>{launch.pad?.location?.name ?? "Location unavailable"}</h3>
+            <p>{launch.pad?.name ?? "Pad unavailable"}</p>
           </div>
         </div>
       </div>

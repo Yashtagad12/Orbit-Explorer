@@ -53,7 +53,7 @@ const formattedDate = Number.isNaN(launchDate.getTime()) ? "Date unavailable": l
           <div className="launch-card-content">
              <span className="launch-provider">
           <Building2 size={14} />
-          {launch.launch_service_provider.name}
+          {launch.launch_service_provider?.name ?? "Provider unavailable"}
         </span>
 
         <h3>{launch.name}</h3>
@@ -75,7 +75,7 @@ const formattedDate = Number.isNaN(launchDate.getTime()) ? "Date unavailable": l
           <p>
             <MapPin size={15} />
             <span>
-              {launch.pad.location.name}
+              {launch.pad?.location?.name ?? "Location unavailable"}
             </span>
           </p>
 
