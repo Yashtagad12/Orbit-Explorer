@@ -12,6 +12,7 @@ const navitems: Navlink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Discover", href: "#discover" },
+  { label: "Launches", href: "#launches" },
 ];
 
 const Navbar = () => {
