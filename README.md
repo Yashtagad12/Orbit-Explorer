@@ -114,7 +114,7 @@ The project was developed as a practical learning experience to understand TypeS
 - **user-event** to simulate user interactions.
 - Covers rendering, interactions, loading states, error states and saved-article functionality.
  
-<!--
+
 ## 📸 Screenshots
 Add images to docs/screenshots/, then remove these comment markers.
  
@@ -125,7 +125,7 @@ Add images to docs/screenshots/, then remove these comment markers.
 | Upcoming Launches | Mobile View |
 |---|---|
 | ![Launches](docs/screenshots/launches.png) | ![Mobile](docs/screenshots/mobile.png) |
--->
+
  
 ---
  

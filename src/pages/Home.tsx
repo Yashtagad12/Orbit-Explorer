@@ -111,7 +111,7 @@ const Home = () => {
 
   return (
     <>
-      <Navbar />
+      <Navbar savedCount={savedArticles.length} />
 
       <Hero />
 

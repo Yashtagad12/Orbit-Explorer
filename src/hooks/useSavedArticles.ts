@@ -111,7 +111,7 @@ setSavedArticles([]);
         toggleSaved,
         removeAllArticles,
         removeArticle,
-        SavedCount: savedArticles.length,
+        savedCount: savedArticles.length,
     }
 }
 export default useSavedArticles;
