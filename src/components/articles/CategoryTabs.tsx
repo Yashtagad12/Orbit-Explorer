@@ -61,6 +61,7 @@ const CategoryTabs = ({ category, onCategoryChange }: CategoryTabsProps) => {
               key={item.id}
               className={`category-tab ${isActive ? "active" : ""}`}
               onClick={() => onCategoryChange(item.id)}
+              aria-label={item.label}
               aria-pressed={isActive}
             >
                    <span className="category-tab-icon">

@@ -40,7 +40,7 @@ const LaunchGrid = ({
         <button
           type="button"
           className="launch-retry-button"
-          onClick={() => onRetry}
+          onClick={onRetry}
         >
           <RefreshCw size={16} />
           Try Again

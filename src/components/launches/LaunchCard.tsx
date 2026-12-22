@@ -42,8 +42,8 @@ const formattedDate = Number.isNaN(launchDate.getTime()) ? "Date unavailable": l
             <Rocket size={42} />
             <span>Mission imagery unavailable</span>
           </div>
-          )  
-            };
+          )
+            }
 
                     <span className={`launch-status ${statusClass}`}>
           {launch.status.abbrev}

@@ -1,6 +1,14 @@
-import { describe, expect, it, vi } from "vitest";
+import {
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
-import { render, screen } from "@testing-library/react";
+import {
+  render,
+  screen,
+} from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
@@ -8,31 +16,57 @@ import LaunchCard from "./LaunchCard";
 
 import { mockLaunch } from "../../tests/testData";
 
-describe("Launch Component", () => {
+describe("LaunchCard Component", () => {
   it("renders the launch name", () => {
-    render(<LaunchCard launch={mockLaunch} onSelect={vi.fn()} />);
+    render(
+      <LaunchCard
+        launch={mockLaunch}
+        onSelect={vi.fn()}
+      />
+    );
 
     expect(
-      screen.getAllByText("Falcon 9 | Starlink Group"),
+      screen.getByText("Falcon 9 | Starlink Group")
     ).toBeInTheDocument();
   });
 
   it("displays the launch provider", () => {
-    render(<LaunchCard launch={mockLaunch} onSelect={vi.fn()} />);
+    render(
+      <LaunchCard
+        launch={mockLaunch}
+        onSelect={vi.fn()}
+      />
+    );
 
-    expect(screen.getByText("SpaceX")).toBeInTheDocument();
+    expect(
+      screen.getByText("SpaceX")
+    ).toBeInTheDocument();
   });
 
   it("displays the rocket configuration", () => {
-    render(<LaunchCard launch={mockLaunch} onSelect={vi.fn()} />);
+    render(
+      <LaunchCard
+        launch={mockLaunch}
+        onSelect={vi.fn()}
+      />
+    );
 
-    expect(screen.getByText("Falcon 9 Block 5")).toBeInTheDocument();
+    expect(
+      screen.getByText("Falcon 9 Block 5")
+    ).toBeInTheDocument();
   });
 
   it("displays the launch status", () => {
-    render(<LaunchCard launch={mockLaunch} onSelect={vi.fn()} />);
+    render(
+      <LaunchCard
+        launch={mockLaunch}
+        onSelect={vi.fn()}
+      />
+    );
 
-    expect(screen.getByText("Go")).toBeInTheDocument();
+    expect(
+      screen.getByText("Go")
+    ).toBeInTheDocument();
   });
 
   it("calls onSelect when Explore Mission is clicked", async () => {
@@ -40,13 +74,19 @@ describe("Launch Component", () => {
 
     const handleSelect = vi.fn();
 
-    render(<LaunchCard launch={mockLaunch} onSelect={handleSelect} />);
+    render(
+      <LaunchCard
+        launch={mockLaunch}
+        onSelect={handleSelect}
+      />
+    );
 
     await user.click(
       screen.getByRole("button", {
         name: /explore mission/i,
-      }),
+      })
     );
+
     expect(handleSelect).toHaveBeenCalledWith(mockLaunch);
   });
 });
