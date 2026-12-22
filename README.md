@@ -1,6 +1,6 @@
 <div align="center">
  
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1020,50:1e1b4b,100:4f46e5&height=220&section=header&text=Orbit%20Explorer&fontSize=56&fontColor=ffffff&desc=Beyond%20the%20stars.%20Into%20the%20unknown.&descSize=18&descAlignY=62" alt="Orbit Explorer: Beyond the stars. Into the unknown." width="100%" />
+<img src="./assets/banner.svg" alt="Orbit Explorer: Beyond the stars. Into the unknown." width="100%" />
  
 # 🚀 Orbit Explorer
  
