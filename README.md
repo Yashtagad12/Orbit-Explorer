@@ -1,6 +1,6 @@
 <div align="center">
  
-<img src="./assets/banner.svg" alt="Orbit Explorer: Beyond the stars. Into the unknown." width="100%" />
+<img src="./src/assets/banner.svg" alt="Orbit Explorer: Beyond the stars. Into the unknown." width="100%" />
  
 # 🚀 Orbit Explorer
  
