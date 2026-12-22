@@ -116,15 +116,14 @@ The project was developed as a practical learning experience to understand TypeS
  
 
 ## 📸 Screenshots
-Add images to docs/screenshots/, then remove these comment markers.
  
 | Home | Article Details |
 |---|---|
-| ![Home](docs/screenshots/home.png) | ![Article](docs/screenshots/article.png) |
+| ![Home](src/assets/screenshots/home.png) | ![Article](src/assets/screenshots/article.png) |
  
 | Upcoming Launches | Mobile View |
 |---|---|
-| ![Launches](docs/screenshots/launches.png) | ![Mobile](docs/screenshots/mobile.png) |
+| ![Launches](src/assets/screenshots/launches.png) | ![Mobile](src/assets/screenshots/mobile.png) |
 
  
 ---
