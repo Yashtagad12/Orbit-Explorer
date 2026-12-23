@@ -3208,7 +3208,7 @@ a:focus-visible {
   .mobile-nav a {
     padding: 13px 10px;
 
-    color: var(--color-muted);
+    color: #fff;
     font-size: 14px;
   }
 
